@@ -1,10 +1,10 @@
 use std::io;
 use colored::*;
 
-pub fn read_line(message: &str) -> String {
+pub fn read_line(message: &str, explanation: Option<&str>) -> String {
     loop {
         let mut input: String = String::new();
-        println!("{message}");
+        println!("{} {}", message.white(), explanation.unwrap_or("").white().dimmed());
         if io::stdin().read_line(&mut input).is_err() {
             println!("{}", "Error reading line, please try again!".red());
             continue;
@@ -18,9 +18,9 @@ pub fn read_line(message: &str) -> String {
     }
 }
 
-pub fn read_base(message: &str) -> usize {
+pub fn read_base(message: &str, explanation: Option<&str>) -> usize {
     loop {
-        let base: usize = match read_line(message).parse() {
+        let base: usize = match read_line(message, explanation).parse() {
             Ok(num) => num,
             Err(_) => {
                 println!("{}", "Your input is not valid! Please enter the number!".red());
