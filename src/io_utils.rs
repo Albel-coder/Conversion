@@ -1,11 +1,12 @@
 use std::io;
+use colored::*;
 
 pub fn read_line(message: &str) -> String {
     loop {
         let mut input: String = String::new();
         println!("{message}");
         if io::stdin().read_line(&mut input).is_err() {
-            println!("Error reading line, please try again!");
+            println!("{}", "Error reading line, please try again!".red());
             continue;
         }
 
@@ -13,7 +14,7 @@ pub fn read_line(message: &str) -> String {
         if !trimmed.is_empty() {
             return trimmed;
         }
-        println!("Input cannot be empty!");
+        println!("{}", "Input cannot be empty!".red());
     }
 }
 
@@ -22,13 +23,13 @@ pub fn read_base(message: &str) -> usize {
         let base: usize = match read_line(message).parse() {
             Ok(num) => num,
             Err(_) => {
-                println!("Your input is not valid! Please enter the number!");
+                println!("{}", "Your input is not valid! Please enter the number!".red());
                 continue;
             },
         };
 
         if base < 2 || base > 36 {
-            println!("Base must be between 2 and 36!");
+            println!("{}", "Base must be between 2 and 36!".red());
             continue;
         }
         return base;
