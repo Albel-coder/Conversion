@@ -16,12 +16,17 @@ fn main() {
             Err(error) => println!("{}", error.red()),
         }
 
-        let input: String = io_utils::read_line("Enter 'continue' to continue converting or enter anything to quit the application", None);
-        if input == "continue" {
-            continue;
-        }
-        else {
-            break;
+        loop {
+            let input: String = io_utils::read_line("Enter 'continue' to continue converting or enter 'quit' to quit the application", None);
+            if input == "continue" {
+                break;
+            }
+            else if input == "quit" {
+                return;
+            }
+            else {
+                println!("'{}' {}", input, "is invalid command!".red());
+            }
         }
     }    
 }
